@@ -185,7 +185,23 @@ footer a{display:inline-block;padding-block:6px;margin-right:20px}
 @media(min-width:1000px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-areas:"txt phones" "ol phones";grid-template-rows:auto 1fr;gap:32px 48px}.app>.phones{overflow:visible;margin:0;padding:0;gap:14px;align-self:center}.iph{flex:1 1 0}}
 @media(max-width:560px){.path li{padding:12px 12px 16px}.path .art{height:104px;margin-bottom:0}.path h3{font-size:19px}}
 /* Android: дві картинки в рамках із круглим отвором камери */
-.two{grid-template-areas:"txt" "phones"}
 .droid{border-radius:26px}.droid>img{border-radius:19px}.droid::before{width:13px;height:13px;margin-left:-6px}
-@media(min-width:700px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"txt phones"}.two>.phones{overflow:visible;margin:0;padding:0;justify-content:center;align-self:center;gap:16px}.two .iph{flex:0 1 210px}}
 @media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{min-width:0}}
+/* Макет сторінки в Google Play: 1em = 10 dp телефона завширшки 393 dp */
+.play{position:relative;height:100%;border-radius:19px;overflow:hidden;background:#fff;color:#1f1f1f;font:400 2.545cqw/1.3 Roboto,"Google Sans",Onest,sans-serif;user-select:none}
+.play svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.play .bar{height:4.4em;padding:1.2em 2.4em 0;display:flex;justify-content:space-between;align-items:center}.play .bar b{font-size:1.4em;font-weight:500}
+.play .bar span{display:flex;gap:.4em}.play .bar svg{height:1.5em;fill:currentColor;stroke:none}
+.play .appbar{height:5.6em;padding:0 1.2em 0 1.6em;display:flex;justify-content:space-between;align-items:center;color:#444746}.play .appbar svg{height:2.4em}.play .appbar span{display:flex;gap:2em}
+.play .head{display:flex;gap:2em;align-items:center;padding:.6em 2.4em 0}.play .head img{width:7.2em;height:7.2em;border-radius:1.6em;flex:none;box-shadow:0 .1em .3em #0003}
+.play .head b{display:block;font-size:2.3em;font-weight:500;line-height:1.2}.play .head span{color:#01875f;font-size:1.45em;font-weight:500}
+.play .stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;margin:2.2em 2.4em 0;text-align:center}
+.play .stats div{display:grid;gap:.2em;padding:0 .8em}.play .stats div:first-child{padding-left:0}.play .stats div:last-child{padding-right:0}.play .stats div+div{border-left:1px solid #e1e3e1}.play .stats b{font-size:1.35em;font-weight:500}.play .stats small{font-size:1.15em;color:#444746}
+.play>em{display:block;margin:2.2em 2.4em 0;padding:.62em;border-radius:9em;background:#01875f;color:#fff;text-align:center;font-style:normal;font-size:1.45em;font-weight:500}
+.play .shots{display:flex;gap:.8em;padding:2.2em 0 0 2.4em}.play .shots img{width:12.6em;height:auto;flex:none;border-radius:.9em}
+.play .about{display:flex;justify-content:space-between;align-items:center;margin:2em 2.4em 0}.play .about b{font-size:1.75em;font-weight:500}.play .about svg{height:2.2em;color:#444746}
+.play>p{margin:.8em 2.4em 0;font-size:1.35em;color:#444746}
+.play .nav{position:absolute;inset:auto 0 0;height:8.8em;padding:1.2em .6em 0;background:#f0f4f9;display:grid;grid-template-columns:repeat(4,1fr);color:#444746}
+.play .nav span{display:grid;justify-items:center;align-content:start;gap:.4em;font-size:1.2em;font-weight:500}.play .nav i{display:grid;place-items:center;width:5.4em;height:2.7em;border-radius:9em}.play .nav svg{height:2.1em}
+.play .nav .on{color:#1f1f1f}.play .nav .on i{background:#c4eed0;color:#0d652d}
+.play .nav::after{content:"";position:absolute;left:50%;bottom:.8em;width:10.8em;height:.4em;margin-left:-5.4em;border-radius:1em;background:#1f1f1f}
