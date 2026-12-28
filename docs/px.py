@@ -83,3 +83,9 @@ for (k,x,y,dd) in(('cryp',22,112,13),('blue',118,104,13),('bitc',16,196,11),('cr
 for i in range(36):
     px,py=R.randrange(W),R.randrange(20,fy-10);m.putpixel((px,py),tuple(int(COL[R.choice(list(COL))][j:j+2],16) for j in(1,3,5))+(200,))
 up(m,6,'px-card.webp')
+# Шматок лабораторії для головної: два освітлені поверхи, краї тонуть у темряві, решта лишається загадкою.
+def peek(box,k,name,bg=(13,6,40)):
+    im=b.crop(box).convert('RGB');im=im.resize((im.width*k,im.height*k),Image.NEAREST);w,h=im.size
+    mask=Image.new('L',(w,h),0);ImageDraw.Draw(mask).ellipse((w*.1,h*.08,w*.9,h*.92),fill=255);mask=mask.filter(ImageFilter.GaussianBlur(min(w,h)*.16))
+    out=Image.new('RGB',(w,h),bg);out.paste(im,(0,0),mask);out.save(OUT+name,quality=88,method=6);print(name,out.size)
+peek((120,440,520,665),6,'peek-wide.webp');peek((290,420,420,702),6,'peek-phone.webp')
