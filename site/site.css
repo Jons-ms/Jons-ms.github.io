@@ -141,7 +141,7 @@ footer a{display:inline-block;padding-block:6px;margin-right:20px}
 .get{padding-block:clamp(40px,6vw,80px)}
 .get h1{max-width:14em}
 .tabs{display:flex;gap:8px;margin:32px 0 16px}
-.tabs button{flex:0 1 170px;min-height:52px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:none;font-weight:700;cursor:pointer}
+.tabs button{flex:0 1 auto;min-width:130px;min-height:52px;padding:8px clamp(10px,2vw,26px);border:2px solid var(--line);border-radius:12px;background:none;font-weight:700;cursor:pointer}
 .tabs button:hover{border-color:#6b7387}
 .tabs [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#08090d}
 .pane{background:var(--c);color:#08090d;border-radius:22px;padding:clamp(22px,4vw,52px);display:grid;gap:36px 64px;margin-bottom:16px}
@@ -184,3 +184,8 @@ footer a{display:inline-block;padding-block:6px;margin-right:20px}
 .store .tabbar::after{content:"";position:absolute;left:50%;bottom:.8em;width:13.4em;height:.5em;margin-left:-6.7em;border-radius:1em;background:#000}
 @media(min-width:1000px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-areas:"txt phones" "ol phones";grid-template-rows:auto 1fr;gap:32px 48px}.app>.phones{overflow:visible;margin:0;padding:0;gap:14px;align-self:center}.iph{flex:1 1 0}}
 @media(max-width:560px){.path li{padding:12px 12px 16px}.path .art{height:104px;margin-bottom:0}.path h3{font-size:19px}}
+/* Android: дві картинки в рамках із круглим отвором камери */
+.two{grid-template-areas:"txt" "phones"}
+.droid{border-radius:26px}.droid>img{border-radius:19px}.droid::before{width:13px;height:13px;margin-left:-6px}
+@media(min-width:700px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"txt phones"}.two>.phones{overflow:visible;margin:0;padding:0;justify-content:center;align-self:center;gap:16px}.two .iph{flex:0 1 210px}}
+@media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{min-width:0}}
