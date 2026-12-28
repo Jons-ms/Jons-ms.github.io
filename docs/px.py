@@ -58,3 +58,28 @@ for i in range(30):
 for i in range(40):
     px,py=R.randrange(W),R.randrange(30,fy-90);m.putpixel((px,py),tuple(int(COL[R.choice(list(COL))][j:j+2],16) for j in(1,3,5))+(200,))
 up(m,6,'px-mine.webp')
+# Відеокарта: велика карта гри висить над столом збирання, позаду темна серверна.
+m=Image.new('RGBA',(W,H),'#140f3a')
+for y in range(0,H,52):
+    for x in range(0,W,52):m.alpha_composite(wall,(x,y))
+for s,x0 in((1,-40),(2,84)):
+    r=rack(s,['cryp','blue','bitc','blue','bitc','cryp']);m.alpha_composite(glow(r.light,6,1),(x0,40));m.alpha_composite(r,(x0,40))
+dim=Image.new('RGBA',(W,H));d=ImageDraw.Draw(dim)
+for y in range(H):d.line((0,y,W,y),fill=(10,6,34,int(150+70*abs(y-170)/170)))
+m.alpha_composite(dim)
+d=ImageDraw.Draw(m);fy=286;d.rectangle((0,fy,W,H),fill='#1a1240');d.line((0,fy,W,fy),fill='#6d5fd0')
+for x0,c in((8,'#ff4fa8'),(52,'#3fe0ff'),(100,'#ffad3d')):d.line((x0,fy+3,x0+40,fy+3),fill=c)
+t=sp('table');tx,ty=(W-t.width)//2,fy-t.height+1
+c=sp('card');ccx,ccy=(W-c.width)//2,140
+# промінь голограми від столу до карти
+beam=Image.new('RGBA',(W,H));bd=ImageDraw.Draw(beam);cx=W//2
+bd.polygon([(cx-26,ty+31),(cx+26,ty+31),(cx+44,ccy+44),(cx-44,ccy+44)],fill=(63,224,255,55))
+m.alpha_composite(beam.filter(ImageFilter.GaussianBlur(2)))
+m.alpha_composite(t.crop((0,29,t.width,t.height)),(tx,ty+29))
+halo=Image.new('RGBA',(W,H));hd=ImageDraw.Draw(halo);hd.ellipse((ccx-20,ccy-22,ccx+c.width+20,ccy+c.height+22),fill=(140,110,255,120));m.alpha_composite(halo.filter(ImageFilter.GaussianBlur(14)))
+m.alpha_composite(glow(c,5,.9),(ccx,ccy));m.alpha_composite(c,(ccx,ccy))
+for (k,x,y,dd) in(('cryp',22,112,13),('blue',118,104,13),('bitc',16,196,11),('cryp',126,190,11),('blue',40,86,9),('bitc',104,78,9),('cryp',70,70,9),('blue',96,222,9),('bitc',50,226,9)):
+    q=coin(k,dd);m.alpha_composite(glow(q,2,.8),(x-dd//2,y));m.alpha_composite(q,(x-dd//2,y))
+for i in range(36):
+    px,py=R.randrange(W),R.randrange(20,fy-10);m.putpixel((px,py),tuple(int(COL[R.choice(list(COL))][j:j+2],16) for j in(1,3,5))+(200,))
+up(m,6,'px-card.webp')
