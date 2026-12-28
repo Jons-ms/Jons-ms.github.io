@@ -1,7 +1,7 @@
 /* Сторінка завантаження: вкладки за пристроєм і посилання на магазини.
    Коли гра з'явиться в магазині, встав посилання сюди: кнопка ввімкнеться сама. */
 const STORES = {
-  play: '',   // https://play.google.com/store/apps/details?id=com.jonslab.cryp
+  play: 'https://play.google.com/store/apps/details?id=com.jonslab.cryp',
   apple: ''   // https://apps.apple.com/app/id…
 };
 {
@@ -9,8 +9,7 @@ const STORES = {
     if (!url) continue;
     const button = document.querySelector(`[data-store=${name}]`);
     button.href = url; button.hidden = false;
-    document.querySelector(`[data-soon=${name}]`).textContent = name === 'apple' ? 'Встанови з App Store або додай гру на початковий екран.' : 'Встанови з Google Play або файлом APK.';
-    if (name === 'play') document.querySelector('[data-tab=apk]').classList.add('line'); // головною стає кнопка магазину
+    if (name === 'apple') document.querySelector('[data-soon=apple]').textContent = 'Встанови з App Store або додай гру на початковий екран.';
   }
   const tabs = [...document.querySelectorAll('[role=tab]')], ua = navigator.userAgent;
   const show = tab => tabs.forEach(t => {
@@ -22,7 +21,6 @@ const STORES = {
     tab.onclick = () => show(tab);
     tab.onkeydown = e => { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (step) { const next = tabs.at((i + step) % tabs.length); show(next); next.focus(); } };
   });
-  document.querySelector('[data-tab=apk]').onclick = () => { show(document.getElementById('tab-apk')); document.getElementById('tabs').scrollIntoView({ block: 'nearest' }); };
   // iPad видає себе за Mac, але має сенсорний екран. На Android, поки гри немає в Google Play, одразу відкривається APK.
   const android = STORES.play ? 'android' : 'apk';
   const device = /android/i.test(ua) ? android : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : 'pc';
