@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Подіум CRYP: 10 найбагатших гравців</title>
+<meta name="description" content="Рейтинг гри CRYP: десять гравців із найбільшим капіталом. Оновлюється щогодини.">
+<meta name="theme-color" content="#08090d">
+<link rel="canonical" href="https://jons-ms.github.io/podium/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Подіум CRYP: 10 найбагатших гравців">
+<meta property="og:description" content="Хто зібрав найбільший капітал у грі про майнінг-ферму. Оновлюється щогодини.">
+<meta property="og:url" content="https://jons-ms.github.io/podium/">
+<meta property="og:image" content="https://jons-ms.github.io/site/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/site/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/site/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=9">
+<script src="/site/podium.js?v=1" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mark" href="/"><img src="/site/img/apple-touch-icon.png" width="32" height="32" alt="">CRYP</a>
+  <nav aria-label="Розділи"><a href="/#try">Спробувати</a><a href="/#path">Про гру</a><a href="/#lab">Лабораторія</a><a href="/podium/" class="top10" aria-current="page">Подіум</a><a href="/#faq">Питання</a></nav>
+  <a class="btn main" href="/mining-game/">Грати</a>
+</div></header>
+
+<main class="podium band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Подіум</h1>
+      <p class="soft lede">Десять гравців CRYP із найбільшим капіталом. Сервер гри перераховує рейтинг щогодини; уночі, з 00:00 до 07:00 за Києвом, він не змінюється.</p>
+    </div>
+    <dl class="meta">
+      <div><dt>Оновлено</dt><dd><time id="podiumUpdated">—</time></dd></div>
+      <div><dt>Гравців у рейтингу</dt><dd id="podiumPlayers">—</dd></div>
+    </dl>
+  </div>
+
+  <section class="board" id="podium" data-state="loading" aria-live="polite" aria-busy="false">
+    <p class="note" id="podiumNote">Завантажуємо рейтинг…</p>
+    <ol class="stage" id="podiumTop" aria-label="Перші три місця">
+      <li class="place p1 ghost"></li><li class="place p2 ghost"></li><li class="place p3 ghost"></li>
+    </ol>
+    <div class="rest" id="podiumRest">
+      <table>
+        <caption class="sr">Місця з 4 по 10</caption>
+        <thead><tr><th scope="col">Місце</th><th scope="col">Гравець</th><th scope="col">Капітал</th></tr></thead>
+        <tbody id="podiumRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="podium-more">
+    <details>
+      <summary>Як рахується капітал</summary>
+      <ul>
+        <li>Баланси ферми: ₴, CRYP, Blue і Bitc. CRYP і Blue — за курсом на момент знімка, Bitc — завжди за 1 000 ₴.</li>
+        <li>Вклади в банку — тільки покладена сума, без відсотків, доки вклад не забрано.</li>
+        <li>Відеокарти — 50 % ціни купівлі: і ті, що на полях, і ті, що на складі.</li>
+        <li>Куплені поля й платні клітинки ферми — разово за повну ціну.</li>
+        <li>Лабораторія — разово повна ціна будівлі, мультиверстата, серверів, других стовпчиків і рівнів верстатів, плюс усе Сховище за тими самими курсами.</li>
+        <li>Гроші, заморожені в аукціоні: провідна ставка й ціна кожного замовлення.</li>
+        <li>Куплені монети інших гравців — за ціною резерву: на картці, на продажу й у дорозі.</li>
+        <li>Не рахуються: Фонд, власні монети гравця, карти, чипи, деталі й сировина лабораторії.</li>
+      </ul>
+    </details>
+    <div class="cta"><p>Хочеш на подіум? Усі починають із 490 ₴.</p><a class="btn main" href="/mining-game/">Грати в браузері</a></div>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>CRYP, гра від Jons LAB</span><div><a href="/mining-game/">Грати</a><a href="/podium/">Подіум</a><a href="/download/">Завантажити</a></div></div></footer>
+</body></html>
