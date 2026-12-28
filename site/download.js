@@ -22,7 +22,7 @@ const STORES = {
     tab.onclick = () => show(tab);
     tab.onkeydown = e => { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (step) { const next = tabs.at((i + step) % tabs.length); show(next); next.focus(); } };
   });
-  document.querySelector('[data-tab=apk]').onclick = e => { e.preventDefault(); show(document.getElementById('tab-apk')); document.getElementById('tabs').scrollIntoView({ block: 'nearest' }); };
+  document.querySelector('[data-tab=apk]').onclick = () => { show(document.getElementById('tab-apk')); document.getElementById('tabs').scrollIntoView({ block: 'nearest' }); };
   // iPad видає себе за Mac, але має сенсорний екран. На Android, поки гри немає в Google Play, одразу відкривається APK.
   const android = STORES.play ? 'android' : 'apk';
   const device = /android/i.test(ua) ? android : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : 'pc';
