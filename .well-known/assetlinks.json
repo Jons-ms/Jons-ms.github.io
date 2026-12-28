@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jonslab.cryp",
+      "sha256_cert_fingerprints": [
+        "52:8B:72:61:AB:FD:A8:5B:11:95:BE:9E:C7:AA:79:D2:5E:39:06:07:A7:0C:77:D5:22:73:32:07:07:42:3D:1C"
+      ]
+    }
+  }
+]
