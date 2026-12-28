@@ -96,13 +96,12 @@ header .btn{min-height:42px;padding:8px 18px;font-weight:700}
 
 /* Шлях гравця */
 .path{list-style:none;padding:0;margin-top:44px;display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
-.path li{--c:var(--cryp);background:var(--c);color:#08090d;border-radius:18px;padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px}
+.path li{--c:var(--cryp);background:var(--c);color:#08090d;border-radius:18px;padding:16px 16px 20px;display:flex;flex-direction:column;gap:10px}
 .path li:nth-child(2){--c:var(--blue)}.path li:nth-child(3){--c:var(--bitc)}.path li:nth-child(4){--c:var(--lab)}
-.path .art{height:130px;display:grid;place-items:center;margin-bottom:8px;background:#08090d;border-radius:12px;overflow:hidden}
-.path .art svg{height:96px}.path .art img{width:100%;height:100%;object-fit:cover}
-.path h3{font-size:25px}.path b{font-weight:750}.path p{font-size:16px;line-height:1.45}
+.path .art{height:150px;display:grid;place-items:center;margin-bottom:8px;background:#08090d;border-radius:12px;overflow:hidden}
+.path .art svg{width:82%;height:auto;max-height:96px}.path .art img{width:100%;height:100%;object-fit:cover}
+.path h3{font-size:25px;padding-inline:4px}.lede{margin-top:16px;font-size:19px;max-width:36em}.path b{font-weight:750}.path p{font-size:16px;line-height:1.45}
 @media(max-width:1000px){.path{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.path{grid-template-columns:1fr}}
 
 /* Біржа й банк */
 .duo{display:grid;gap:clamp(56px,7vw,96px) clamp(32px,6vw,88px)}
@@ -166,11 +165,22 @@ footer a{display:inline-block;padding-block:6px;margin-right:20px}
 .iph{flex:0 0 min(240px,68vw);aspect-ratio:300/650;container-type:inline-size;position:relative;background:#08090d;border:7px solid #08090d;border-radius:38px;overflow:hidden;scroll-snap-align:start}
 .iph::before{content:"";position:absolute;z-index:1;top:9px;left:50%;width:28%;height:17px;margin-left:-14%;border-radius:9px;background:#08090d}
 .iph>img{width:100%;height:100%;object-fit:cover;border-radius:31px}
-.store{height:100%;border-radius:31px;overflow:hidden;background:#fff;color:#0b0c10;padding:0 7cqw;font-size:5.6cqw;line-height:1.4}
-.store .clock{padding:10px 0 0 5cqw;font-weight:700;font-size:6cqw}
-.app-top{display:flex;gap:5cqw;margin-top:9cqw;align-items:center}.app-top img{width:32cqw;height:32cqw;border-radius:7.5cqw;flex:none}
-.app-top div{display:grid;justify-items:start;gap:1cqw}.app-top b{font-size:9.5cqw;line-height:1.1;letter-spacing:-.02em}.app-top span,.facts span{color:#5d6475;line-height:1.25}
-.app-top em{font-style:normal;font-weight:700;background:#2f62e8;color:#fff;border-radius:99px;padding:1.2cqw 6cqw;margin-top:1.5cqw}
-.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2cqw;margin:6cqw 0;padding-block:4cqw;border-block:1px solid #dfe2ea}.facts div{display:grid;text-align:center}.facts b{white-space:nowrap}
-.shots{display:flex;gap:4cqw;margin-bottom:4cqw}.shots img{width:48%;border-radius:4.5cqw}
+/* Макет сторінки в App Store: 1em = 10 пунктів справжнього iPhone (393 pt завширшки) */
+.store{position:relative;height:100%;border-radius:31px;overflow:hidden;background:#fff;color:#000;font:400 2.545cqw/1.25 -apple-system,"SF Pro Text",Onest,sans-serif;user-select:none}
+.store svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.store .bar{height:5.4em;padding:1.1em 2.4em 0 3.6em;display:flex;justify-content:space-between;align-items:center}.store .bar b{font-size:1.7em;font-weight:600}
+.store .bar span{display:flex;gap:.55em}.store .bar svg{height:1.2em;fill:currentColor;stroke:none}
+.store .back{height:4.4em;padding:1em 1.2em;color:#007aff}.store .back svg{height:2.4em;stroke-width:2.4}
+.store .top{display:flex;gap:1.5em;padding:.4em 2em 0}.store .top>img{width:11.8em;height:11.8em;border-radius:2.6em;flex:none}
+.store .top div{flex:1;display:flex;flex-direction:column}.store .top b{font-size:2.2em;font-weight:600;line-height:1.2}.store .top span{font-size:1.45em;color:#8a8a8e}
+.store .top p{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:#007aff}.store .top p svg{height:2.3em}
+.store em{font-style:normal;background:#007aff;color:#fff;border-radius:9em;padding:.32em 1em;font-size:1.5em;font-weight:700}
+.store .facts{display:grid;grid-template-columns:repeat(3,1fr);margin:2em 2em 0;padding:1.3em 0;border-top:1px solid #e3e3e6;color:#8a8a8e;text-align:center}
+.store .facts div{display:grid;justify-items:center;gap:.45em}.store .facts div+div{border-left:1px solid #e3e3e6}
+.store .facts span{font-size:1.05em;font-weight:600;text-transform:uppercase;color:#aeaeb2}.store .facts svg{height:2.5em}.store .facts b{font-size:2em;line-height:1.25;font-weight:700}.store .facts small{font-size:1.15em;line-height:1.2}
+.store .shots{display:flex;gap:1em;padding:.8em 0 0 2em}.store .shots img{width:22.6em;height:auto;flex:none;border-radius:2.2em}
+.store .tabbar{position:absolute;inset:auto 0 0;height:8.2em;padding:.8em .6em 0;background:#f8f8faf5;border-top:1px solid #d6d6da;display:grid;grid-template-columns:repeat(5,1fr);color:#8a8a8e}
+.store .tabbar span{display:grid;justify-items:center;align-content:start;gap:.2em;font-size:1em;font-weight:500}.store .tabbar svg{height:2.6em}.store .tabbar .on{color:#007aff}
+.store .tabbar::after{content:"";position:absolute;left:50%;bottom:.8em;width:13.4em;height:.5em;margin-left:-6.7em;border-radius:1em;background:#000}
 @media(min-width:1000px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-areas:"txt phones" "ol phones";grid-template-rows:auto 1fr;gap:32px 48px}.app>.phones{overflow:visible;margin:0;padding:0;gap:14px;align-self:center}.iph{flex:1 1 0}}
+@media(max-width:560px){.path li{padding:12px 12px 16px}.path .art{height:104px;margin-bottom:0}.path h3{font-size:19px}}
