@@ -1,0 +1,29 @@
+/* Сторінка завантаження: вкладки за пристроєм і посилання на магазини.
+   Коли гра з'явиться в магазині, встав посилання сюди: кнопка й рядок унизу сторінки ввімкнуться самі. */
+const STORES = {
+  play: '',   // https://play.google.com/store/apps/details?id=com.jonslab.cryp
+  apple: ''   // https://apps.apple.com/app/id…
+};
+{
+  for (const [name, url] of Object.entries(STORES)) {
+    if (!url) continue;
+    const button = document.querySelector(`[data-store=${name}]`), row = document.querySelector(`[data-row=${name}]`);
+    button.href = url; button.hidden = false;
+    if (name === 'play') document.getElementById('apk').classList.add('line'); // головною стає кнопка магазину
+    const link = document.createElement('a'); link.href = url; link.textContent = 'Відкрити'; row.replaceChildren(link);
+  }
+  const tabs = [...document.querySelectorAll('[role=tab]')], ua = navigator.userAgent;
+  const show = tab => tabs.forEach(t => {
+    const on = t === tab, pane = document.getElementById(t.getAttribute('aria-controls'));
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    pane.hidden = !on; pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', t.id);
+  });
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => show(tab);
+    tab.onkeydown = e => { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (step) { const next = tabs.at((i + step) % tabs.length); show(next); next.focus(); } };
+  });
+  // iPad видає себе за Mac, але має сенсорний екран.
+  const device = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : 'pc';
+  show(document.getElementById('tab-' + (['android', 'ios', 'pc'].includes(location.hash.slice(1)) ? location.hash.slice(1) : device)));
+  document.getElementById('tabs').hidden = false;
+}
