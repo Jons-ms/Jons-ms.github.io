@@ -10,6 +10,7 @@ const STORES = {
     const button = document.querySelector(`[data-store=${name}]`);
     button.href = url; button.hidden = false;
     if (name === 'play') document.getElementById('apk').classList.add('line'); // головною стає кнопка магазину
+    if (name === 'apple') { document.querySelector('[data-get]').textContent = 'Отримати'; document.querySelector('[data-soon]').textContent = 'Встанови з App Store або додай гру на початковий екран.'; }
   }
   const tabs = [...document.querySelectorAll('[role=tab]')], ua = navigator.userAgent;
   const show = tab => tabs.forEach(t => {

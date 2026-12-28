@@ -159,3 +159,18 @@ footer a{display:inline-block;padding-block:6px;margin-right:20px}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .still .gpu-fan{animation-play-state:paused}
+
+/* Екрани iPhone: усе всередині міряється шириною телефона (cqw) */
+.app{grid-template-areas:"txt" "phones" "ol"}.app .txt{grid-area:txt}.app>ol{grid-area:ol}
+.app>.phones{grid-area:phones;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(22px,4vw,52px));padding:4px clamp(22px,4vw,52px) 10px;scroll-padding-inline:clamp(22px,4vw,52px);align-items:flex-start}
+.iph{flex:0 0 min(240px,68vw);aspect-ratio:300/650;container-type:inline-size;position:relative;background:#08090d;border:7px solid #08090d;border-radius:38px;overflow:hidden;scroll-snap-align:start}
+.iph::before{content:"";position:absolute;z-index:1;top:9px;left:50%;width:28%;height:17px;margin-left:-14%;border-radius:9px;background:#08090d}
+.iph>img{width:100%;height:100%;object-fit:cover;border-radius:31px}
+.store{height:100%;border-radius:31px;overflow:hidden;background:#fff;color:#0b0c10;padding:0 7cqw;font-size:5.6cqw;line-height:1.4}
+.store .clock{padding:10px 0 0 5cqw;font-weight:700;font-size:6cqw}
+.app-top{display:flex;gap:5cqw;margin-top:9cqw;align-items:center}.app-top img{width:32cqw;height:32cqw;border-radius:7.5cqw;flex:none}
+.app-top div{display:grid;justify-items:start;gap:1cqw}.app-top b{font-size:9.5cqw;line-height:1.1;letter-spacing:-.02em}.app-top span,.facts span{color:#5d6475;line-height:1.25}
+.app-top em{font-style:normal;font-weight:700;background:#2f62e8;color:#fff;border-radius:99px;padding:1.2cqw 6cqw;margin-top:1.5cqw}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2cqw;margin:6cqw 0;padding-block:4cqw;border-block:1px solid #dfe2ea}.facts div{display:grid;text-align:center}.facts b{white-space:nowrap}
+.shots{display:flex;gap:4cqw;margin-bottom:4cqw}.shots img{width:48%;border-radius:4.5cqw}
+@media(min-width:1000px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-areas:"txt phones" "ol phones";grid-template-rows:auto 1fr;gap:32px 48px}.app>.phones{overflow:visible;margin:0;padding:0;gap:14px;align-self:center}.iph{flex:1 1 0}}
