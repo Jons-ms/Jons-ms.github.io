@@ -1,5 +1,5 @@
 /* Сторінка завантаження: вкладки за пристроєм і посилання на магазини.
-   Коли гра з'явиться в магазині, встав посилання сюди: кнопка й рядок унизу сторінки ввімкнуться самі. */
+   Коли гра з'явиться в магазині, встав посилання сюди: кнопка ввімкнеться сама. */
 const STORES = {
   play: '',   // https://play.google.com/store/apps/details?id=com.jonslab.cryp
   apple: ''   // https://apps.apple.com/app/id…
@@ -7,10 +7,9 @@ const STORES = {
 {
   for (const [name, url] of Object.entries(STORES)) {
     if (!url) continue;
-    const button = document.querySelector(`[data-store=${name}]`), row = document.querySelector(`[data-row=${name}]`);
+    const button = document.querySelector(`[data-store=${name}]`);
     button.href = url; button.hidden = false;
     if (name === 'play') document.getElementById('apk').classList.add('line'); // головною стає кнопка магазину
-    const link = document.createElement('a'); link.href = url; link.textContent = 'Відкрити'; row.replaceChildren(link);
   }
   const tabs = [...document.querySelectorAll('[role=tab]')], ua = navigator.userAgent;
   const show = tab => tabs.forEach(t => {

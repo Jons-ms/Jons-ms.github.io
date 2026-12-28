@@ -8,7 +8,7 @@
 
 https://jons-ms.github.io/ — головна з міні-фермою, https://jons-ms.github.io/download/ — завантаження. Звичайні HTML, CSS і JS без збірки.
 
-- **Google Play і App Store:** коли гра там з'явиться, встав посилання в `STORES` на початку `site/download.js`. Кнопка й рядок у списку ввімкнуться самі.
+- **Google Play і App Store:** коли гра там з'явиться, встав посилання в `STORES` на початку `site/download.js`. Кнопка ввімкнеться сама.
 - **Міні-ферма:** `site/farm.js`. Ціни, швидкість карт, стартові гроші й рух курсу повторюють `functions/lib/engine.js` і `functions/lib/market.js` гри; якщо там щось зміниться, онови й тут. Час прискорено в `SPEED` разів.
 - **Після зміни** файлів CSS чи JS збільш `?v=` у посиланнях на них в обох HTML.
 - **Скриншоти** в `site/img` зняті в емуляторі з вигаданим гравцем. Логотип з анімацією (`login-lights.js`, `wide-*.webp`) взято з гри. Шрифт Onest, ліцензія у `site/fonts/OFL.txt`.
