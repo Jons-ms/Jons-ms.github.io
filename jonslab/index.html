@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JonsLAB</title>
-<meta name="claude:search" content="Сторінка бренду JonsLAB із проєктами: піксельна гра про майнінг CRYP, застосунок Інвентар для домашніх запасів і планер на 30 днів. Яскраві кольорові блоки, маленька демоферма з відеокартами та кнопки, що відкривають сайти CRYP та Інвентар.">
-<meta name="description" content="Проєкти JonsLAB: гра CRYP, застосунок Інвентар і планер на 30 днів.">
+<meta name="claude:search" content="Сторінка бренду JonsLAB із проєктами: піксельна гра про майнінг CRYP, застосунок Інвентар для домашніх запасів і планер на 12 місяців. Яскраві кольорові блоки, маленька демоферма з відеокартами та кнопки, що відкривають CRYP, Інвентар і планер.">
+<meta name="description" content="Проєкти JonsLAB: гра CRYP, застосунок Інвентар і планер на 12 місяців.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Onest:wght@400;600;800&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
 :root{color-scheme:dark;--black:#000;--blue:#38b6ff;--white:#fff;--yellow:#ffd60a;--pink:#ff4d8d;--green:#35e08a;
@@ -149,9 +149,10 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--pink);outline-offse
   <div class="wrap cols center">
     <div>
       <span class="tag">Вебзастосунок</span>
-      <h2>Планер на 30 днів</h2>
+      <h2>Планер на 12 місяців</h2>
       <p class="lead">Календар українською для задач, подій і планів із часом та нотатками.</p>
       <p class="status">Вміє повторювати справи щодня чи щотижня та зберігати календар у PDF або PNG.</p>
+      <a class="open" href="https://jons-ms.github.io/planner/" data-open="planner">Відкрити планер</a>
     </div>
     <div class="month" id="month" aria-hidden="true"></div>
   </div>
@@ -178,6 +179,7 @@ footer a{color:var(--white)}
 .bar [aria-pressed=true][data-tab=cryp]{background:var(--yellow);color:var(--black)}
 .bar [aria-pressed=true][data-tab=inventar]{background:var(--blue);color:var(--black)}
 .bar a{margin-left:auto}
+.bar [aria-pressed=true][data-tab=planner]{background:var(--green);color:var(--black)}
 .stage{position:relative;flex:1;min-height:0}
 .stage p{position:absolute;inset:0;display:grid;place-items:center;font-weight:600}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;color-scheme:light}
@@ -190,6 +192,7 @@ footer a{color:var(--white)}
     <button type="button" id="back" aria-label="Назад до JonsLAB">←<span class="word">&nbsp;JonsLAB</span></button>
     <button type="button" data-tab="cryp">CRYP</button>
     <button type="button" data-tab="inventar">Інвентар</button>
+    <button type="button" data-tab="planner">Планер</button>
     <a id="apart" target="_blank" rel="noopener" aria-label="Відкрити в новій вкладці"><span class="word">Нова вкладка&nbsp;</span>↗</a>
   </div>
   <div class="stage" id="stage"><p>Завантажую…</p></div>
@@ -199,7 +202,7 @@ footer a{color:var(--white)}
 // На claude.ai чужі сайти вбудовувати заборонено, тому там працюють звичайні посилання.
 (function(){
   if(window.claude||/claude/.test(location.hostname)||!window.HTMLDialogElement)return;
-  var SITES={cryp:{name:'CRYP',url:'https://jons-ms.github.io/'},inventar:{name:'Інвентар',url:'https://inventarchyk-info.web.app/#install'}};
+  var SITES={cryp:{name:'CRYP',url:'https://jons-ms.github.io/'},inventar:{name:'Інвентар',url:'https://inventarchyk-info.web.app/#install'},planner:{name:'Планер',url:'https://jons-ms.github.io/planner/'}};
   var view=document.getElementById('view'),stage=document.getElementById('stage'),apart=document.getElementById('apart');
   var tabs=[].slice.call(view.querySelectorAll('[data-tab]')),frames={};
   function show(id){
