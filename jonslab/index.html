@@ -148,11 +148,11 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--pink);outline-offse
 <section class="planner" id="planner">
   <div class="wrap cols center">
     <div>
-      <span class="tag">Вебзастосунок</span>
+      <span class="tag">Застосунок</span>
       <h2>Планер на 12 місяців</h2>
       <p class="lead">Календар українською для задач, подій і планів із часом та нотатками.</p>
-      <p class="status">Вміє повторювати справи щодня чи щотижня та зберігати календар у PDF або PNG.</p>
-      <a class="open" href="https://jons-ms.github.io/planner/" data-open="planner">Відкрити планер</a>
+      <p class="status">Для iPhone, Android і комп’ютера. Повторює справи, працює без мережі та зберігає місяць у PDF або PNG.</p>
+      <a class="open" href="https://jons-ms.github.io/planner/about/" data-open="planner">Відкрити сайт планера</a>
     </div>
     <div class="month" id="month" aria-hidden="true"></div>
   </div>
@@ -202,7 +202,7 @@ footer a{color:var(--white)}
 // На claude.ai чужі сайти вбудовувати заборонено, тому там працюють звичайні посилання.
 (function(){
   if(window.claude||/claude/.test(location.hostname)||!window.HTMLDialogElement)return;
-  var SITES={cryp:{name:'CRYP',url:'https://jons-ms.github.io/'},inventar:{name:'Інвентар',url:'https://inventarchyk-info.web.app/#install'},planner:{name:'Планер',url:'https://jons-ms.github.io/planner/'}};
+  var SITES={cryp:{name:'CRYP',url:'https://jons-ms.github.io/'},inventar:{name:'Інвентар',url:'https://inventarchyk-info.web.app/#install'},planner:{name:'Планер',url:'https://jons-ms.github.io/planner/about/'}};
   var view=document.getElementById('view'),stage=document.getElementById('stage'),apart=document.getElementById('apart');
   var tabs=[].slice.call(view.querySelectorAll('[data-tab]')),frames={};
   function show(id){
